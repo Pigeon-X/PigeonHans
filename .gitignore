@@ -1,0 +1,18 @@
+# ---- 底包与成品不进仓库（本仓库只存汉化源 + 字体）----
+底包/
+输出/
+*.apk
+*.ipa
+
+# ---- 打包中间产物 ----
+_trans_flat/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
