@@ -16,6 +16,7 @@
 *.py   text eol=lf
 *.sh   text eol=lf
 *.command text eol=lf
-*.bat  text eol=lf
+# .bat 必须是 CRLF：cmd.exe 解析多行块（括号/set 块）时 LF-only 会直接解析错
+*.bat  text eol=crlf
 *.gitignore text eol=lf
 *.gitattributes text eol=lf
