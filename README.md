@@ -19,6 +19,40 @@
 | `说明.md` | 本目录的工作说明（目录结构、打包流程、自检记录、后续计划） |
 | `一键打包_流光鸽子版.bat` | 正式流程：替换署名 → 打进简体槽 + 英文槽 |
 | `一键打包.bat` | 备选流程：不换署名，只写简体槽（产物落 `输出\_备选\`） |
+| `一键打包_macOS.command` | **macOS 用**：同样流程，APK / IPA 都能打（见下节）|
+
+## 安卓 + iOS 同一份源
+
+泰拉瑞亚手机版把文本放在同一个 Unity 资源包里，两个平台**资源名完全一致**，所以这一份汉化源两边通用：
+
+| 平台 | 资源包位置 |
+|---|---|
+| 安卓 APK | `assets/bin/Data/data.unity3d` |
+| iOS IPA | `Payload/Terraria.app/Data/data.unity3d` |
+
+`工具/loc_tool.py` 是纯 Python，不依赖任何 Windows 专有东西，**macOS 上直接能跑**（`--file` 会按扩展名自动认 APK / IPA）。
+
+### 在 Mac 上出包
+
+```bash
+git clone git@github.com:Pigeon-X/PigeonHans.git
+cd PigeonHans
+python3 -m venv .venv && .venv/bin/pip install UnityPy   # 只需一次
+
+bash 一键打包_macOS.command "底包/Terraria iOS.ipa"          # 出 IPA
+bash 一键打包_macOS.command "底包/Terraria.apk"              # 出 APK
+bash 一键打包_macOS.command "底包/Terraria iOS.ipa" --fonts  # 顺带打字体
+
+# Finder 里双击也行（首次可能要 chmod +x 一键打包_macOS.command）
+```
+
+成品名固定：APK → `输出/Terraria1.4.5.8汉化修正.apk`，IPA → `输出/Terraria1.4.5.8汉化修正.ipa`。
+
+> **iOS 侧的字体**：iOS 底包通常不带中文大字体，所以要**加 `--fonts`** 一起把 `汉化源/字体/` 打进去；
+> 安卓那份底包已经自带标准字体，不用加。
+>
+> **签名**：改过内容的 IPA 原签名必然失效 —— TrollStore 直接装（它不校验签名）、
+> Sideloadly / AltStore 用你的证书重签。**iOS App 侧的 dylib 注入（ModMenu）是另一个仓库的事，这里只产汉化数据包。**
 
 ## 汉化来源与署名
 

@@ -1,0 +1,21 @@
+# 跨平台（Windows / macOS）字节保护
+#
+# 这份汉化源要同时给安卓和 iOS 用，两边打出来的包会做哈希比对，
+# 所以 JSON 和字体文件的行尾/编码必须一个字节都不许被 Git 转换。
+
+# 兜底：默认不做任何文本转换
+* -text
+
+# 字体目录里的 .txt 其实是二进制字形数据（不是文本），显式标成二进制
+汉化源/字体/*.txt binary
+汉化源/字体/*.png binary
+
+# 真正的文本按 LF 存取，Windows 上也不许变 CRLF
+*.json text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.sh   text eol=lf
+*.command text eol=lf
+*.bat  text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
