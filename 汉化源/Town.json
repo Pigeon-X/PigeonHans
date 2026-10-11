@@ -1129,7 +1129,7 @@
         "Shortie": "Shortie"
     },
     "AnglerQuestChatter": {
-        "Chatter_1": "哇哦！你打扰到我了,就像第{AnglerCompletedQuestsCount}条鱼那次一样！如果不是每次都有很酷的鱼，我一定会发飙！",
+        "Chatter_1": "哇哦！你打扰到我了，就像第{AnglerCompletedQuestsCount}条鱼那次一样！如果不是每次都有很酷的鱼，我一定会发飙！",
         "Chatter_2": "你知道我已经拥有{AnglerCompletedQuestsCount}条超棒的鱼了吗！？那都是因为你作为一只跑腿的猴子依然作用不小！"
     },
     "BartenderChatter": {

@@ -18,12 +18,17 @@ if not exist "%BASE%" (
   pause & exit /b 1
 )
 
-echo === 1/2 应用署名（流光鸽子汉化）===
+echo === 1/3 应用质量修订（错字 / 术语 / 标点）===
+"%PYCMD%" "工具\修订.py"
+if errorlevel 1 ( pause & exit /b 1 )
+
+echo.
+echo === 2/3 应用署名（流光鸽子汉化）===
 "%PYCMD%" "工具\署名替换.py" --flat "输出\_trans_flat"
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
-echo === 2/2 打进 APK（简体槽 + 英文槽）===
+echo === 3/3 打进 APK（简体槽 + 英文槽）===
 "%PYCMD%" "工具\loc_tool.py" import --apk "%BASE%" --trans "输出\_trans_flat" --layout flat --out "输出\Terraria1.4.5.8汉化修正.apk"
 if errorlevel 1 ( pause & exit /b 1 )
 
