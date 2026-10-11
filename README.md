@@ -35,7 +35,10 @@
 ### 在 Mac 上出包
 
 ```bash
-git clone git@github.com:Pigeon-X/PigeonHans.git
+# 墙内推荐走 443（github.com:22 常常不通；HTTPS 直连在本机实测会被重置）
+git clone ssh://git@ssh.github.com:443/Pigeon-X/PigeonHans.git
+# 或者：git clone git@github.com:Pigeon-X/PigeonHans.git
+
 cd PigeonHans
 python3 -m venv .venv && .venv/bin/pip install UnityPy   # 只需一次
 
