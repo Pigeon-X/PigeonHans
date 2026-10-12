@@ -18,22 +18,32 @@ if not exist "%BASE%" (
   pause & exit /b 1
 )
 
-echo === 1/3 应用质量修订（错字 / 术语 / 标点）===
+echo === 1/6 应用质量修订（错字 / 术语 / 标点）===
 "%PYCMD%" "工具\修订.py"
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
-echo === 2/3 应用署名（流光鸽子汉化）===
+echo === 2/6 应用署名（流光鸽子汉化）===
 "%PYCMD%" "工具\署名替换.py" --flat "输出\_trans_flat"
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
-echo === 3/4 打进 APK（简体槽 + 英文槽）===
-"%PYCMD%" "工具\loc_tool.py" import --apk "%BASE%" --trans "输出\_trans_flat" --layout flat --out "输出\Terraria1.4.5.8.6汉化修正.apk"
+echo === 3/6 打进 APK（简体槽 + 英文槽）===
+"%PYCMD%" "工具\loc_tool.py" import --apk "%BASE%" --trans "输出\_trans_flat" --layout flat --out "输出\_step3.apk"
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
-echo === 4/4 签名（不签装不上）===
+echo === 4/6 界面/大字/堆叠字体（悠然标准体）===
+"%PYCMD%" "工具\loc_tool.py" fonts --apk "输出\_step3.apk" --fontdir "汉化源\字体" --only Mouse_Text --only Death_Text --only Item_Stack --out "输出\_step4.apk"
+if errorlevel 1 ( pause & exit /b 1 )
+
+echo.
+echo === 5/6 伤害/暴击字体（华文圆体）===
+"%PYCMD%" "工具\loc_tool.py" fonts --apk "输出\_step4.apk" --fontdir "汉化源\字体_华文圆体" --only Combat_Text --only Combat_Crit --out "输出\Terraria1.4.5.8.6汉化修正.apk"
+if errorlevel 1 ( pause & exit /b 1 )
+
+echo.
+echo === 6/6 签名（不签装不上）===
 "%PYCMD%" "工具\签名.py" "输出\Terraria1.4.5.8.6汉化修正.apk"
 if errorlevel 1 (
   echo   [提示] 签名失败通常是缺 build-tools / JDK，见 工具\签名.py 开头的说明。
