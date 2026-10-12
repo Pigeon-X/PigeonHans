@@ -1417,7 +1417,7 @@
         "5": "{Adjective}的{Location}",
         "6": "{Adjective} {Location}",
         "7": "{Noun}{Location}",
-        "8": "{Noun}{Location}"
+        "8": "{Noun}之{Location}"
     },
     "RandomWorldName_Adjective": {
         "Abandoned": "废弃",
