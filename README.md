@@ -12,7 +12,7 @@
 | **iOS 同步用得到的东西，全在这个仓库里**：`汉化源/` 的 11 个 JSON、`汉化源/字体/` 与 `汉化源/字体_华文圆体/` 两套字体、`工具/loc_tool.py`（纯 Python，Mac 直接跑）。Mac 上 `git clone` 下来就能出 IPA。|
 | `汉化源/*.json` | 11 个语言分组：`Base`（界面主文本）、`Items`（物品）、`Game`、`Legacy`、`Mobile`、`NPCs`、`Projectiles`、`PS4`、`Switch`、`Town`、`XBO` |
 | `汉化源/字体/` | 5 套字体：`Death_Text`(18 页) / `Mouse_Text`(4 页) / `Combat_Crit` / `Combat_Text` / `Item_Stack`，各带 `.txt` 字形数据 + `_N.png` 贴图页 |
-| `汉化源/字体_华文圆体/` | **备用字体方案**（华文圆体）。默认不启用，`汉化源/字体/` 才是默认那套 |
+| `汉化源/字体_华文圆体/` | **只放伤害/暴击两套字体**（`Combat_Text`、`Combat_Crit`，工坊包自带战斗字体源）。界面/大字/堆叠用 `汉化源/字体/` |
 | `工具/loc_tool.py` | 从 APK/IPA 导出、回写、打包、替换字体的主脚本 |
 | `工具/署名表.json` | 署名/广告文案表 —— 要改署名只改这里 |
 | `工具/署名替换.py` | 按文案表替换署名，可 `--check` 只读检查 |
