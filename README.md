@@ -55,7 +55,7 @@ bash 一键打包_macOS.command "底包/Terraria iOS.ipa" --fonts  # 顺带打�
 # Finder 里双击也行（首次可能要 chmod +x 一键打包_macOS.command）
 ```
 
-成品名固定：APK → `输出/Terraria1.4.5.8汉化修正.apk`，IPA → `输出/Terraria1.4.5.8汉化修正.ipa`。
+成品名固定：APK → `输出/Terraria1.4.5.8.6汉化-圆体.apk`，IPA → `输出/Terraria1.4.5.8.6汉化-圆体.ipa`。
 
 > **iOS 侧的字体**：iOS 底包通常不带中文大字体，所以要**加 `--fonts`** 一起打进字体。
 > 两套字体都在仓库里，按需选一套（都是 `{字体}.txt` + `{字体}_N.png`，页数/槽位与原版一致）：
@@ -103,10 +103,10 @@ python 工具\署名替换.py --flat "输出\_trans_flat"
 python 工具\loc_tool.py import ^
     --apk "底包\Terraria-1.4.5.8.6-悠然汉化-标准版.apk" ^
     --trans "输出\_trans_flat" --layout flat ^
-    --out "输出\Terraria1.4.5.8.6汉化修正.apk"
+    --out "输出\Terraria1.4.5.8.6汉化-圆体.apk"
 ```
 
-成品名固定为 **`Terraria1.4.5.8.6汉化修正.apk`**（版本号跟游戏走，不缩写），就地覆盖。
+成品名固定为 **`Terraria1.4.5.8.6汉化-圆体.apk`**（版本号跟游戏走，不缩写），就地覆盖。
 改过内容的包**原签名必然失效，装之前要重签**。
 
 签名（不签手机装不上，会报「安装包缺少证书」）：
@@ -141,18 +141,27 @@ python3 工具/签名.py "输出/xxx.apk"      # 签指定包
 3. 字形数据与贴图**必须同一轮生成**，否则字形错位；
 4. 跑一次打包（字体那步见 `工具/使用说明.md` 的 `fonts` 子命令）。
 
-### 备用方案：华文圆体
+### 伤害/暴击字体：华文圆体
 
-`汉化源/字体_华文圆体/` 是从 Steam 工坊【字体】华文圆体（PC 资源包）里提出来的字形，
-按手机版原有的字形框重排的：**页数 / 槽位 / `.txt` 字形数据全部沿用原样，只换贴图里的图案**，
-所以不会黑屏。
+正式成品要套两次字体（`一键打包_流光鸽子版.bat` 已串好）：
 
 ```bash
+# ① 界面 / 死亡大字 / 堆叠数字 ← 悠然标准体
 python3 工具/loc_tool.py fonts \
-    --file "输出/Terraria1.4.5.8汉化修正.apk" \
-    --fontdir "汉化源/字体_华文圆体" \
-    --out "输出/Terraria1.4.5.8汉化修正_华文圆体.apk"
+    --file "输出/_打包的汉化包.apk" \
+    --fontdir "汉化源/字体" --only Mouse_Text --only Death_Text --only Item_Stack \
+    --out "输出/_step4.apk"
+
+# ② 伤害 / 暴击数字 ← 华文圆体 → 成品
+python3 工具/loc_tool.py fonts \
+    --file "输出/_step4.apk" \
+    --fontdir "汉化源/字体_华文圆体" --only Combat_Text --only Combat_Crit \
+    --out "输出/Terraria1.4.5.8.6汉化-圆体.apk"
 ```
+
+`汉化源/字体_华文圆体/` 只放这两套伤害字体，字形取自 Steam 工坊【字体】华文圆体包里
+**自带的战斗字体位图**（约 17px，即那个包原版的伤害数字样子），只加一道很轻的对比；
+**不要**用"死亡大字源缩下来 + 猛锐化 + 加粗"（会把圆体压成方块字，详见 `说明.md`）。
 
 验收要点：手机版字体贴图是 Unity 的 **Alpha8**，只有 alpha 通道有效，比对时看 alpha。
 工坊那套字体的解包细节（LZX 分帧、DynamicSpriteFont 的子集结构）写在 `说明.md` 里。

@@ -39,12 +39,12 @@ if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
 echo === 5/6 伤害/暴击字体（华文圆体）===
-"%PYCMD%" "工具\loc_tool.py" fonts --apk "输出\_step4.apk" --fontdir "汉化源\字体_华文圆体" --only Combat_Text --only Combat_Crit --out "输出\Terraria1.4.5.8.6汉化修正.apk"
+"%PYCMD%" "工具\loc_tool.py" fonts --apk "输出\_step4.apk" --fontdir "汉化源\字体_华文圆体" --only Combat_Text --only Combat_Crit --out "输出\Terraria1.4.5.8.6汉化-圆体.apk"
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
 echo === 6/6 签名（不签装不上）===
-"%PYCMD%" "工具\签名.py" "输出\Terraria1.4.5.8.6汉化修正.apk"
+"%PYCMD%" "工具\签名.py" "输出\Terraria1.4.5.8.6汉化-圆体.apk"
 if errorlevel 1 (
   echo   [提示] 签名失败通常是缺 build-tools / JDK，见 工具\签名.py 开头的说明。
   pause & exit /b 1
@@ -52,5 +52,5 @@ if errorlevel 1 (
 
 echo.
 echo === 完成 ===
-echo   成品：输出\Terraria1.4.5.8.6汉化修正.apk（已签名，可直接安装）
+echo   成品：输出\Terraria1.4.5.8.6汉化-圆体.apk（已签名，可直接安装）
 pause
