@@ -50,6 +50,9 @@ if errorlevel 1 (
   pause & exit /b 1
 )
 
+rem 清掉中间文件，输出目录只留成品
+del /q "输出\_step3.apk" "输出\_step4.apk" 2>nul
+
 echo.
 echo === 完成 ===
 echo   成品：输出\Terraria1.4.5.8.6汉化-圆体.apk（已签名，可直接安装）
