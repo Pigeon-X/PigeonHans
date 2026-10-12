@@ -28,12 +28,19 @@ echo === 2/3 应用署名（流光鸽子汉化）===
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
-echo === 3/3 打进 APK（简体槽 + 英文槽）===
+echo === 3/4 打进 APK（简体槽 + 英文槽）===
 "%PYCMD%" "工具\loc_tool.py" import --apk "%BASE%" --trans "输出\_trans_flat" --layout flat --out "输出\Terraria1.4.5.8汉化修正.apk"
 if errorlevel 1 ( pause & exit /b 1 )
 
 echo.
+echo === 4/4 签名（不签装不上）===
+"%PYCMD%" "工具\签名.py" "输出\Terraria1.4.5.8汉化修正.apk"
+if errorlevel 1 (
+  echo   [提示] 签名失败通常是缺 build-tools / JDK，见 工具\签名.py 开头的说明。
+  pause & exit /b 1
+)
+
+echo.
 echo === 完成 ===
-echo   成品：输出\Terraria1.4.5.8汉化修正.apk
-echo   别忘了重新签名再安装。
+echo   成品：输出\Terraria1.4.5.8汉化修正.apk（已签名，可直接安装）
 pause

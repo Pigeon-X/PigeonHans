@@ -16,6 +16,7 @@
 | `工具/署名表.json` | 署名/广告文案表 —— 要改署名只改这里 |
 | `工具/署名替换.py` | 按文案表替换署名，可 `--check` 只读检查 |
 | `工具/修订.py` | 质量修订：错字、没翻的残留、术语统一、标点统一，可 `--check` |
+| `工具/签名.py` | 给成品 APK 签名（zipalign + apksigner v1/v2/v3），可 `--check` 查状态 |
 | `工具/使用说明.md` | `loc_tool.py` 的完整参数说明 |
 | `原版对照/*.json` | 底包直接导出的**悠然原文**（没换署名）——用来 `diff` 看清自己改了哪些条目 |
 | `说明.md` | 本目录的工作说明（目录结构、打包流程、自检记录、后续计划） |
@@ -101,6 +102,17 @@ python 工具\loc_tool.py import ^
 ```
 
 成品名固定为 **`Terraria1.4.5.8汉化修正.apk`**，就地覆盖。改过内容的包**原签名必然失效，装之前要重签**。
+
+签名（不签手机装不上，会报「安装包缺少证书」）：
+
+```bash
+python3 工具/签名.py --check            # 看签名状态
+python3 工具/签名.py                    # 签 输出/ 下所有 apk
+python3 工具/签名.py "输出/xxx.apk"      # 签指定包
+```
+
+默认用 AOSP testkey（底包就是它签的，签完能直接覆盖安装）。需要 build-tools（apksigner/zipalign）
+和 JDK；本机放在 `../../_工具/android-sign/`，脚本会自动找，也可用 `--tools` / `--java-home` / `--keystore` 指定。
 
 依赖：Python 3.10+ 与 `UnityPy`（`pip install UnityPy`）。
 
