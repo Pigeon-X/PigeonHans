@@ -83,7 +83,9 @@ def sign_one(apk, tools, keystore, ks_pass, alias, env):
            "--ks", keystore, "--ks-type", "PKCS12",
            "--ks-pass", f"pass:{ks_pass}", "--ks-key-alias", alias,
            "--v1-signing-enabled", "true", "--v2-signing-enabled", "true",
-           "--v3-signing-enabled", "true", "--out", apk, tmp]
+           "--v3-signing-enabled", "true",
+           "--v4-signing-enabled", "false",      # 不生成 .idsig 杂物
+           "--out", apk, tmp]
     code, out = run(cmd, env=env)
     if os.path.exists(tmp):
         os.remove(tmp)

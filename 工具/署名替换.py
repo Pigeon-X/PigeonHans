@@ -77,7 +77,15 @@ def apply_table(check_only, flat_dir):
         changed = False
         problems = []
         for item in items:
-            old, new, want = item["查找"], item["替换成"], item.get("期望", 1)
+            new, want = item["替换成"], item.get("期望", 1)
+            # 「查找」可以是字符串，也可以是候选列表（历史值），命中任意一个都算
+            old = None
+            for cand in ([item["查找"]] if isinstance(item["查找"], str) else item["查找"]):
+                if text.count(cand) == want:
+                    old = cand
+                    break
+            if old is None:
+                old = item["查找"] if isinstance(item["查找"], str) else item["查找"][0]
             got = text.count(old)
             if got == want:
                 text = text.replace(old, new)   # 内存里就替换掉，顺序才说得通

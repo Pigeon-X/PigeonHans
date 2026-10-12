@@ -9,6 +9,7 @@
 
 | 路径 | 说明 |
 |---|---|
+| **iOS 同步用得到的东西，全在这个仓库里**：`汉化源/` 的 11 个 JSON、`汉化源/字体/` 与 `汉化源/字体_华文圆体/` 两套字体、`工具/loc_tool.py`（纯 Python，Mac 直接跑）。Mac 上 `git clone` 下来就能出 IPA。|
 | `汉化源/*.json` | 11 个语言分组：`Base`（界面主文本）、`Items`（物品）、`Game`、`Legacy`、`Mobile`、`NPCs`、`Projectiles`、`PS4`、`Switch`、`Town`、`XBO` |
 | `汉化源/字体/` | 5 套字体：`Death_Text`(18 页) / `Mouse_Text`(4 页) / `Combat_Crit` / `Combat_Text` / `Item_Stack`，各带 `.txt` 字形数据 + `_N.png` 贴图页 |
 | `汉化源/字体_华文圆体/` | **备用字体方案**（华文圆体）。默认不启用，`汉化源/字体/` 才是默认那套 |
@@ -56,8 +57,10 @@ bash 一键打包_macOS.command "底包/Terraria iOS.ipa" --fonts  # 顺带打�
 
 成品名固定：APK → `输出/Terraria1.4.5.8汉化修正.apk`，IPA → `输出/Terraria1.4.5.8汉化修正.ipa`。
 
-> **iOS 侧的字体**：iOS 底包通常不带中文大字体，所以要**加 `--fonts`** 一起把 `汉化源/字体/` 打进去；
-> 安卓那份底包已经自带标准字体，不用加。
+> **iOS 侧的字体**：iOS 底包通常不带中文大字体，所以要**加 `--fonts`** 一起打进字体。
+> 两套字体都在仓库里，按需选一套（都是 `{字体}.txt` + `{字体}_N.png`，页数/槽位与原版一致）：
+> `汉化源/字体/`（悠然标准字体）或 `汉化源/字体_华文圆体/`（华文圆体）。
+> 安卓那份底包已经自带标准字体，所以安卓不换字体时不用加。
 >
 > **签名**：改过内容的 IPA 原签名必然失效 —— TrollStore 直接装（它不校验签名）、
 > Sideloadly / AltStore 用你的证书重签。**iOS App 侧的 dylib 注入（ModMenu）是另一个仓库的事，这里只产汉化数据包。**
@@ -100,10 +103,11 @@ python 工具\署名替换.py --flat "输出\_trans_flat"
 python 工具\loc_tool.py import ^
     --apk "底包\Terraria-1.4.5.8.6-悠然汉化-标准版.apk" ^
     --trans "输出\_trans_flat" --layout flat ^
-    --out "输出\Terraria1.4.5.8汉化修正.apk"
+    --out "输出\Terraria1.4.5.8.6汉化修正.apk"
 ```
 
-成品名固定为 **`Terraria1.4.5.8汉化修正.apk`**，就地覆盖。改过内容的包**原签名必然失效，装之前要重签**。
+成品名固定为 **`Terraria1.4.5.8.6汉化修正.apk`**（版本号跟游戏走，不缩写），就地覆盖。
+改过内容的包**原签名必然失效，装之前要重签**。
 
 签名（不签手机装不上，会报「安装包缺少证书」）：
 
