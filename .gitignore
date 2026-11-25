@@ -3,6 +3,18 @@
 输出/
 *.apk
 *.ipa
+*.zip
+*.idsig
+
+# 本地签名与凭据
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
 
 # ---- 打包中间产物 ----
 _trans_flat/

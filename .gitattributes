@@ -7,8 +7,8 @@
 * -text
 
 # 字体目录里的 .txt 其实是二进制字形数据（不是文本），显式标成二进制
-汉化源/字体/*.txt binary
-汉化源/字体/*.png binary
+source_1.4.6/字体/*.txt binary
+source_1.4.6/字体/*.png binary
 
 # 真正的文本按 LF 存取，Windows 上也不许变 CRLF
 *.json text eol=lf
