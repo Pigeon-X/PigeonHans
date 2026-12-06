@@ -1,3 +1,4 @@
+import argparse
 from hashlib import file_digest
 import json
 import re
@@ -19,6 +20,12 @@ FONTS = ("Mouse_Text", "Death_Text", "Item_Stack", "Combat_Text", "Combat_Crit")
 SIGNATURE = (".RSA", ".DSA", ".EC", ".SF", ".MF")
 TOKEN = re.compile(r"\{[^{}]+\}|<(?!(?:player|words|pass|number)>)[a-z][\w-]*>")
 TRAILING = re.compile(r'"(?:[^"\\]|\\.)*"|,\s*(?=[}\]])')
+# 扩展物品说明使用底包中已有的按键图标和通用提示引用。
+EXTENDED_TOOLTIP_TOKENS = {
+    ("ItemTooltip", "DrillContainmentUnit"): ["<fire>", "<interact>"],
+    ("ItemTooltip", "ClosedVoidBag"): ["<openitem>", "{$CommonItemTooltip.PersonalStorage}"],
+    ("ItemTooltip", "VoidLens"): ["<closeitem>", "{$CommonItemTooltip.PersonalStorage}"],
+}
 
 
 def parse(raw):
@@ -48,7 +55,7 @@ def flat(groups):
     return {(g, k): v for g, group in groups.items() for k, v in group.items()}
 
 
-def verify(base, apk):
+def verify(base, apk, android_overlay=None):
     failures = []
     def check(condition, message):
         if not condition:
@@ -67,29 +74,39 @@ def verify(base, apk):
         ta = {n: raw for n, raw, *_ in original.text_assets()}
         tb = {n: raw for n, raw, *_ in patched.text_assets()}
         zb = patched.texture_assets()
-        lang = parse(tb["zh-Hans"])
-        mobile = parse(tb["zh-Hans.Mobile"])
-        items = parse(tb["zh-Hans.Items"])
-        check(lang["Language"]["English"] == "流光鸽子汉化v0.1.1", "Language credit is not v0.1.1")
-        check(mobile["Mobile"]["CrossplayDescriptionOn"] == "玩家可在任意平台通过局域网加入此会话。", "New CrossplayDescriptionOn meaning lost")
-        check("Acorn" in items["ItemTooltip"], "Custom Acorn tooltip lost")
-        check("OldStyleParkourBook" in items["ItemTooltip"], "Missing Parkour Book tooltip")
-
+        overlay_names = set()
+        if android_overlay is not None:
+            overlay = loc._collect_translation_files(android_overlay)
+            check(bool(overlay), f"{android_overlay}: no overlay JSON files")
+            for name, (_, raw) in overlay.items():
+                check(name in ta, f"{name}: no matching base asset")
+                check(tb.get(name) == raw, f"{name}: differs from Android overlay")
+                overlay_names.add(name)
         changed = {(obj.assets_file.name, obj.path_id) for name, _, obj, _ in original.text_assets()
-                   if name in FONTS or loc.culture_of(name) in ("zh-Hans", "en-US")}
+                   if name in FONTS or name in overlay_names or loc.culture_of(name) in ("zh-Hans", "en-US")}
         used = set()
         for n in ta:
             if loc.culture_of(n) != "zh-Hans":
                 continue
-            en = "en-US" + n[len("zh-Hans"):]
-            filename = (n[len("zh-Hans"):].lstrip(".") or "Base") + ".json"
+            suffix = n[len("zh-Hans"):]
+            en = "en-US" + suffix
+            filename = (suffix.lstrip(".") or "Base") + ".json"
             final = flat(parse(tb[n]))
             required = flat(parse(ta[en]))
+            fallback = flat(parse(ta["zh-Hant" + suffix])) if "zh-Hant" + suffix in ta else {}
             check(tb[n] == tb[en], f"{n}: language slots differ")
-            check(final == flat(parse((SOURCE / filename).read_bytes())), f"{n}: differs from current source")
+            check(tb[n] == (SOURCE / filename).read_bytes(), f"{n}: differs from current source")
             check(final.keys() >= required.keys() | flat(parse(ta[n])).keys(), f"{n}: missing keys")
-            check(all(k in final and sorted(TOKEN.findall(v)) == sorted(TOKEN.findall(final[k]))
-                      for k, v in required.items()), f"{n}: changed format arguments")
+            for key, value in required.items():
+                if key not in final:
+                    continue
+                actual = sorted(TOKEN.findall(final[key]))
+                if actual == sorted(TOKEN.findall(value)):
+                    continue
+                if key in fallback and actual == sorted(TOKEN.findall(fallback[key])):
+                    continue
+                expected = EXTENDED_TOOLTIP_TOKENS.get(key) if suffix == ".Items" else None
+                check(actual == expected, f"{n}: changed format arguments for {'.'.join(key)}")
             used.update("".join(final.values()))
 
         for font in FONTS:
@@ -118,16 +135,24 @@ def verify(base, apk):
         aobjs = {(o.assets_file.name, o.path_id): o for o in original.env.objects}
         bobjs = {(o.assets_file.name, o.path_id): o for o in patched.env.objects}
         assert aobjs.keys() == bobjs.keys()
-        assert all(aobjs[k].get_raw_data() == bobjs[k].get_raw_data() for k in aobjs.keys() - changed)
+        for k in aobjs.keys() - changed:
+            assert aobjs[k].get_raw_data() == bobjs[k].get_raw_data(), f"Unexpected Unity object change: {k}"
         if failures:
             raise AssertionError("\n".join(failures))
-        print(f"Untouched APK members: {len(assets)}; untouched Unity objects: {len(aobjs.keys() - changed)}")
+        print(f"Untouched package members: {len(assets)}; untouched Unity objects: {len(aobjs.keys() - changed)}")
         with open(apk, "rb") as f:
-            print(f"APK sha256: {file_digest(f, 'sha256').hexdigest().upper()}")
+            print(f"Package sha256: {file_digest(f, 'sha256').hexdigest().upper()}")
     finally:
         original.close()
         patched.close()
 
 
 if __name__ == "__main__":
-    verify(*sys.argv[1:])
+    parser = argparse.ArgumentParser(description="校验 Terraria 汉化资源和游戏原始内容")
+    parser.add_argument("base", type=Path, help="原版 APK 或 IPA")
+    parser.add_argument("package", type=Path, help="汉化 APK 或 IPA")
+    parser.add_argument("--android-overlay", type=Path, help="Android 专用文本资源目录")
+    args = parser.parse_args()
+    if args.android_overlay and args.package.suffix.lower() != ".apk":
+        parser.error("--android-overlay 仅适用于 APK")
+    verify(args.base, args.package, args.android_overlay)

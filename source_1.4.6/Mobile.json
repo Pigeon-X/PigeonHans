@@ -32,8 +32,8 @@
   },
   "AppleArcade": {
     "NotSignedIn": "未登录游戏中心账号\n请登录并连接你的游戏中心账号以使用在线功能",
-    "NoMultiplayerPermisssions": "你的游戏中心账号权限不允许你加入多人模式会话。",
     "Underaged": "为保护儿童隐私，此 Game Center 账号被限制使用 WiFi 进入多人联机，但你仍可以游玩其他游戏模式",
+    "NoMultiplayerPermisssions": "你的游戏中心账号权限不允许你加入多人模式会话。",
     "FailedSync": "本地存档数据无法与云端同步，请再次选择并重试",
     "ReloadSync": "本地存档数据正在与云端同步，请返回主菜单重新加载"
   },
@@ -813,6 +813,10 @@
     "TouchTemplateDefault": "默认布局：",
     "TouchTemplateClassic": "经典布局：",
     "TouchTemplateCustom": "自定义",
+    "TouchTemplateXenopunk": "Xenopunk",
+    "TouchTemplateRoboarms": "Roboarms",
+    "TouchTemplateNescre": "Nescre",
+    "TouchTemplateAngryhippo": "AngryHippo",
     "ManaTextVisibilityTitle": "魔力工具提示：",
     "HeartTextVisibilityTitle": "生命工具提示：",
     "ResourceValuesAuto": "自动",
@@ -845,10 +849,6 @@
     "TouchControlsConfigureEdit": "控制…",
     "TouchControlsConfigureLater": "稍后",
     "ControlsTryUsingTooltip": "试试这些控制键吧，哪里舒服挪到哪里，或者编辑一套只属于你的定制方案",
-    "Online": "在线",
-    "Local": "局域网",
-    "DashModeTitle": "左右键冲刺：",
-    "ArmorSetAbilityModeTitle": "按下键触发套装技能：",
     "GameCenterDescriptionOn": "通过 Game Center 邀请玩家加入此游戏房间。",
     "GameCenterDescriptionOff": "不建立 Game Center 联机会话",
     "GameCenterTitle": "游戏中心：",
@@ -872,7 +872,6 @@
     "CloudConflictLocalHeader": "本地",
     "CloudConflictTitle": "云存档",
     "CloudConflictDescription": "你在 iCloud 和 本机设备 上的存档数据不一致。请选择保留其中一份，另一份将被永久删除。",
-    "PlayerPlayedTime": "{0}:{1}:{2}",
     "PlayerPlayerTime": "游玩时间： {0}:{1}:{2}",
     "AppleNetSharingSafetyWarning": "当你选择主持或加入本地跨平台联机房间时，505 Games 会得知你希望通过本地网络与其他玩家连接，我们会使用你的本地 IP 地址来建立该连接。\n我们不会保存该信息，也不知道你或其他玩家的现实身份。如果你不希望这样，仍可以游玩其他游戏模式。\n你仍要通过本地网络进行多人游戏吗？",
     "AppleNetSharingSafetyAlwaysAllow": "始终允许",
@@ -886,6 +885,11 @@
     "NonRequiredControllerClose": "继续",
     "SaveDataNewer": "该存档来自游戏更高版本，请在此设备上更新游戏后再进行加载",
     "SaveDataOlder": "注意：该存档来自游戏旧版本！\n加载后会将其升级为新版本，且不再兼容其他设备上的旧版游戏",
+    "DashModeTitle": "左右键冲刺：",
+    "ArmorSetAbilityModeTitle": "按下键触发套装技能：",
+    "Online": "在线",
+    "Local": "局域网",
+    "PlayerPlayedTime": "{0}:{1}:{2}",
     "TooltipSwitchAmmoConsole": "按 [cm:14] 切换弹药使用模式",
     "TooltipSwitchAmmoKM": "右键按切换弹药使用模式",
     "TooltipSwitchAmmoTouch": "点击 [transform] 切换弹药使用模式",
@@ -963,11 +967,7 @@
     "OnlineButtonOff": "在线",
     "CrossplayButtonOn": "跨平台",
     "CrossplayButtonOff": "跨平台",
-    "NoGameCrossplayOffOnlineOff": "启用在线或跨平台功能即可加入或创建会话……",
-    "TouchTemplateXenopunk": "Xenopunk",
-    "TouchTemplateRoboarms": "Roboarms",
-    "TouchTemplateNescre": "Nescre",
-    "TouchTemplateAngryhippo": "AngryHippo"
+    "NoGameCrossplayOffOnlineOff": "启用在线或跨平台功能即可加入或创建会话……"
   },
   "ProfileName": {
     "Profile1": "全屏",
@@ -1409,6 +1409,14 @@
     "OpenSettings": " [ct:10] 设置菜单有一系列的选项可以让你自定义游戏以适应你的游玩风格。如果你觉得很难找到物品栏，你可以在界面选项中编辑布局，以及调整界面上几乎所有的东西。",
     "Complete": "这个世界只是一个临时的地方，当你离开的时候就会重置。现在开始来建造你自己的独特人物和世界，开始探索吧。按下  [ct:10] 离开此地，前往你自己的世界！"
   },
+  "DiscordPresence": {
+    "Menu": "在菜单中",
+    "Tutorial": "在教程中",
+    "SinglePlayer": "在单人游戏中",
+    "LocalMultiplayer": "在本地多人游戏中",
+    "OnlineMultiplayer": "在线多人游戏中",
+    "CrossplayMultiplayer": "在跨平台多人游戏中"
+  },
   "AgeVerification": {
     "Supervised_Denied_Google": "{$AgeVerification.Supervised_Denied}",
     "Supervised_Pending_Google": "{$AgeVerification.Supervised_Pending}",
@@ -1425,13 +1433,5 @@
     "Supervised_Denied": "你的监护人禁止了你使用此账号游玩《泰拉瑞亚》",
     "Supervised_Pending": "你的账号正在等待监护人授权以游玩《泰拉瑞亚》",
     "Supervised_Underaged": "你的账号不满足游玩《泰拉瑞亚》的最小年龄要求"
-  },
-  "DiscordPresence": {
-    "Menu": "在菜单中",
-    "Tutorial": "在教程中",
-    "SinglePlayer": "在单人游戏中",
-    "LocalMultiplayer": "在本地多人游戏中",
-    "OnlineMultiplayer": "在线多人游戏中",
-    "CrossplayMultiplayer": "在跨平台多人游戏中"
   }
 }

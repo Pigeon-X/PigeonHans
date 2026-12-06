@@ -23,19 +23,19 @@
     "DOWN": "下"
   },
   "Language": {
-    "English": "流光鸽子汉化v0.1.1",
+    "English": "流光鸽子汉化v0.1.2",
     "Spanish": "Español",
     "French": "Français",
     "Italian": "Italiano",
     "Russian": "Русский",
     "Chinese": "简体中文",
+    "ChineseTraditional": "繁體中文",
+    "ChineseSimplified": "简体中文",
+    "Japanese": "日本語",
     "Portuguese": "Português brasileiro",
     "German": "Deutsch",
     "Polish": "Polski",
-    "Korean": "한국어",
-    "ChineseTraditional": "繁體中文",
-    "Japanese": "日本語",
-    "ChineseSimplified": "简体中文"
+    "Korean": "한국어"
   },
   "CLI": {
     "Server": "泰拉瑞亚服务器{0}",
@@ -1352,6 +1352,14 @@
   "GameTitle": {
     "0": "泰拉瑞亚：劳工挖啊挖！",
     "1": "泰拉瑞亚：神土",
+    "2": "泰拉瑞亚：绝世精金！",
+    "3": "泰拉瑞亚：沙子被制服了",
+    "4": "泰拉瑞亚第3部分：向导归来",
+    "5": "泰拉瑞亚：兔兔的传说",
+    "6": "泰拉瑞亚：骷髅博士和血月神庙",
+    "7": "泰拉瑞亚：史莱姆侏罗纪公园",
+    "8": "泰拉瑞亚：这边的草地更绿",
+    "9": "泰拉瑞亚：5岁以下的儿童不宜使用小块块",
     "10": "泰拉瑞亚：挖土之王",
     "11": "泰拉瑞亚：没有奶牛层",
     "12": "泰拉瑞亚：可疑魔眼",
@@ -1362,7 +1370,6 @@
     "17": "泰拉瑞亚：挖挖总有收获",
     "18": "泰拉瑞亚：有矿自有天相",
     "19": "泰拉瑞亚：天罚粘土",
-    "2": "泰拉瑞亚：绝世精金！",
     "20": "泰拉瑞亚：陆地生物的麻烦",
     "21": "泰拉瑞亚：强迫症现象模仿者",
     "22": "泰拉瑞亚：红色开发救赎",
@@ -1373,7 +1380,6 @@
     "27": "泰拉瑞亚：洞穴探险者惊道“那是什么”？",
     "28": "泰拉瑞亚：我回答“一些关于PC版更新的东西...”",
     "29": "泰拉瑞亚：愿块块与你同在",
-    "3": "泰拉瑞亚：沙子被制服了",
     "30": "泰拉瑞亚：远超生命",
     "31": "泰拉瑞亚：泰拉瑞亚：泰拉瑞亚：",
     "32": "泰拉瑞亚：现推出1D",
@@ -1384,7 +1390,6 @@
     "37": "泰拉瑞亚：我同情这些工具",
     "38": "泰拉瑞亚：兄弟你疯了吧？",
     "39": "泰拉瑞亚：挖矿吉日",
-    "4": "泰拉瑞亚第3部分：向导归来",
     "40": "泰拉瑞亚：重挖好吗？",
     "41": "泰拉瑞亚：我不知道--啊啊啊！",
     "42": "泰拉瑞亚：那紫色的尖玩艺儿是什么？",
@@ -1395,7 +1400,6 @@
     "47": "泰拉瑞亚：Cenx邪教",
     "48": "泰拉瑞亚2：电布加洛舞",
     "49": "泰拉瑞亚：试试《我的世界》！",
-    "5": "泰拉瑞亚：兔兔的传说",
     "50": "泰拉瑞亚：试试《旷野之息》！",
     "51": "泰拉瑞亚：我只想知道金子在哪？",
     "52": "泰拉瑞亚：现在有更多鸭子！",
@@ -1407,15 +1411,11 @@
     "58": "泰拉瑞亚：现在推出了微交易！",
     "59": "泰拉瑞亚：基于区块链技术",
     "60": "泰拉瑞亚：奥库瑞姆已不同往日！",
-    "6": "泰拉瑞亚：骷髅博士和血月神庙",
     "61": "泰拉瑞亚：异界",
     "62": "泰拉瑞亚：触摸青草模拟游戏",
     "63": "泰拉瑞亚：别往上挖！",
     "64": "泰拉瑞亚：为了有价值的追求！",
     "65": "泰拉瑞亚：奥库瑞姆强势回归！",
-    "7": "泰拉瑞亚：史莱姆侏罗纪公园",
-    "8": "泰拉瑞亚：这边的草地更绿",
-    "9": "泰拉瑞亚：5岁以下的儿童不宜使用小块块",
     "66": "泰拉瑞亚：少说多挖之外传！",
     "67": "泰拉瑞亚：也试试饥荒吧！",
     "68": "泰拉瑞亚1.6：最终更新",
@@ -3570,11 +3570,11 @@
     "LocalizationsReloaded": "因更新重新加载本地化文件：{0}"
   },
   "CreditsRollCategory_Creator": {
-    "1": "创始人",
+    "1": "创作者",
     "2": "Andrew “Redigit” Spinks"
   },
   "CreditsRollCategory_ExecutiveProducer": {
-    "1": "执行制作人",
+    "1": "监制人",
     "2": "Whitney “Cenx” Spinks"
   },
   "CreditsRollCategory_Designer": {
@@ -3591,12 +3591,12 @@
     "5": "Charles “Grox” Hanrahan",
     "6": "Jason “Leinfors” Parker",
     "7": "Jason “Solsund” Berg",
-    "8": "David “Chicken Bones” Kossen",
+    "8": "大卫“鸡骨头”杰克斯",
     "9": "Kaz “Kazzymodus” Tollenaar",
     "10": "Javid “Jopojelly” Pack"
   },
   "CreditsRollCategory_Graphics": {
-    "1": "图像",
+    "1": "平面设计",
     "2": "Victor “Crowno” Moura",
     "3": "James “Lazure” Hayes",
     "4": "Jim Tommy Myhre “Jimmarn” Kjexrud",
@@ -3627,7 +3627,7 @@
     "4": "Dustin “Splugen” Gunter"
   },
   "CreditsRollCategory_QualityAssurance": {
-    "1": "质量保障",
+    "1": "质量保证",
     "2": "Jason “Leinfors” Parker",
     "3": "Crystal “Ghostar” Ironheart",
     "4": "Houston “Food Barbarian” Lawson",
@@ -3636,25 +3636,25 @@
     "7": "Kaz “Kazzymodus” Tollenaar"
   },
   "CreditsRollCategory_BusinessDevelopment": {
-    "1": "商务拓展",
+    "1": "商务扩展",
     "2": "Ted “Loki” Murphy",
     "3": "David “D-Town” Phelps"
   },
   "CreditsRollCategory_Marketing": {
-    "1": "营销",
+    "1": "市场营销",
     "2": "Ted “Loki” Murphy"
   },
   "CreditsRollCategory_PublicRelations": {
-    "1": "公关",
+    "1": "公关部门",
     "2": "Amanda “safeman” Powell"
   },
   "CreditsRollCategory_Webmaster": {
-    "1": "网站管理员",
+    "1": "官网社区管理者",
     "2": "Justin “Grumpy Squid” Coplen",
     "3": "Chris “Skiphs” Bednarz"
   },
   "CreditsRollCategory_Playtesting": {
-    "1": "试玩测试",
+    "1": "测试开发人员",
     "2": "Atri “m4sterbr0s” Maharaj",
     "3": "Brian “TGS” Gilliford",
     "4": "Mike “TrinityFlash” Dunn",
@@ -3702,11 +3702,12 @@
     "46": "Steven “ppowersteef” Logghe",
     "47": "Michele “W1K” Nunziato",
     "48": "Chris “Criddle” Rohde",
+    "49": "Kaz “Kazzymodus” Tollenaar",
     "50": "Sam “darthmorf” Poirier",
     "51": "John “Aurora3500” Witzig",
     "52": "Harley “Acamaeda” White",
     "53": "Tristan “Discipile” Shabbick",
-    "54": "Evan “Antithesis” Kirkpatrick",
+    "54": "Evan “Antithesis” Kirkpatrick ",
     "55": "Keven “Waze3174” Chastenay",
     "56": "Benjamin “Jenosis” Hook",
     "57": "Connor “Darthkitten” Schneider",
@@ -3726,17 +3727,28 @@
     "71": "Mikhail “Nimbus” A.",
     "72": "qwerty3.14",
     "73": "teiull",
-    "74": "Grey “GreyL1me” Kalinkin",
+    "74": "Yrimir",
     "75": "Alex “Artyrian” Ramos",
     "76": "CheesyPaninie",
     "77": "SorbetCafe",
-    "49": "Kaz “Kazzymodus” Tollenaar",
     "78": "Shyguymask",
     "79": "Yrimir"
   },
   "CreditsRollCategory_Localization": {
     "1": "本地化",
     "2": "Localize Direct",
+    "3": "Axel “Dinoxel” Simond",
+    "4": "Wynn “westgrass” Chen",
+    "5": "Pixelnando",
+    "6": "Joanderson “JoJo” Souza",
+    "7": "Zavarski",
+    "8": "Dofoerix",
+    "9": "Niclaus “Royami” Leo",
+    "10": "Myawk",
+    "11": "Pengolin",
+    "12": "Shuki9",
+    "13": "SLava_75",
+    "14": "da_karakum",
     "de-DE_1": "Chris “Criddle” Rohde",
     "es-ES_1": "Frederic “DarkGames26”",
     "es-ES_2": "AJ “Omnicat”",
@@ -3759,10 +3771,10 @@
     "ru-RU_6": "Shuki0",
     "ru-RU_7": "SLava_66",
     "ru-RU_8": "da_karakum",
-    "zh-Hans_1": "Wynn “westgrass” Chen",
+    "ru-RU-9": "Anasu Meruku",
     "Andy-Bold-Cyrillic-1": "Alexey “Alex Great” Artomonov",
     "Andy-Bold-Cyrillic-2": "Pavel “Zloy Wolf” Grishaev",
-    "ru-RU-9": "Anasu Meruku"
+    "zh-Hans_1": "Wynn “westgrass” Chen"
   },
   "CreditsRollCategory_SpecialThanksto": {
     "1": "特别鸣谢",
@@ -3783,8 +3795,8 @@
     "16": "Localize Direct"
   },
   "CreditsRollCategory_Dedication": {
-    "1": "谨以此纪念Jason Parker (1986-2023)",
-    "2": "永远都是团队的一员",
+    "1": "谨以此纪念 Jason Parker（1986–2023）",
+    "2": "永远是团队的一员",
     "3": "感谢你所做的一切"
   },
   "CreditsRollCategory_EndingNotes": {
@@ -3795,10 +3807,10 @@
     "Reddit": "Reddit",
     "Instagram": "Instagram",
     "Twitter": "Twitter",
+    "Bluesky": "Bluesky",
     "Forums": "论坛",
     "Merch": "商店",
-    "Wiki": "维基网站",
-    "Bluesky": "Bluesky"
+    "Wiki": "维基网站"
   },
   "SecretSeedDescription": {
     "paintEverythingGray": "回到更简单的年代，告别那些烦人的色彩！（世界变为灰色）",
